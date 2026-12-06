@@ -65,6 +65,9 @@ function syncOverlay(state, screen, hoverKey) {
   el.end.classList.toggle('hidden', screen !== SCREEN_END);
   el.lost.classList.toggle('hidden', screen !== SCREEN_LOST);
   el.dialogueBar.classList.toggle('hidden', screen === SCREEN_TITLE);
+  // The cursor's answer belongs to play only: once the lamp is lit (or the
+  // ship is lost) the tooltip must not linger over the end card.
+  if (screen !== SCREEN_PLAY) el.hoverLabel.classList.add('hidden');
   if (screen === SCREEN_END) {
     el.endStats.textContent = `Lit in ${state.clicks} clicks, with ${fmtTime(state.timeLeft)} to spare.`;
   }
